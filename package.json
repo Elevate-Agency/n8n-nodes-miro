@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-miro",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Node N8N to interact with Miro",
   "license": "MIT",
   "homepage": "https://github.com/guiElevate/n8n-nodes-miro",
