@@ -1,0 +1,19 @@
+{
+	"node": "n8n-nodes-miro.Miro",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Miro"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://developers.miro.com/docs/getting-started-with-oauth"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://developers.miro.com/docs/rest-api-reference-guide"
+			}
+		]
+	},
+	"alias": ["miro", "whiteboard", "board", "sticky note", "mind map", "diagram", "canvas"]
+}
