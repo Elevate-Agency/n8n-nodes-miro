@@ -1,9 +1,9 @@
 {
-  "name": "n8n-nodes-miro",
+  "name": "n8n-nodes-miroapp",
   "version": "1.0.1",
   "description": "Node N8N to interact with Miro",
   "license": "MIT",
-  "homepage": "https://github.com/guiElevate/n8n-nodes-miro",
+  "homepage": "https://github.com/Elevate-Agency/n8n-nodes-miro",
   "keywords": [
     "n8n-community-node-package",
     "miro",
@@ -18,7 +18,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/guiElevate/n8n-nodes-miro.git"
+    "url": "git+https://github.com/Elevate-Agency/n8n-nodes-miro.git"
   },
   "scripts": {
     "build": "n8n-node build",

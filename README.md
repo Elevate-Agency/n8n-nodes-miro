@@ -1,4 +1,4 @@
-# n8n-nodes-miro  
+# n8n-nodes-miroapp  
 
 This is an n8n community node. It lets you interact with Miro in your n8n workflows.  
 
@@ -23,7 +23,7 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 Alternatively, you can manually install it:  
 
 ```sh  
-git clone https://github.com/guiElevate/n8n-nodes-miro.git 
+git clone https://github.com/Elevate-Agency/n8n-nodes-miro.git 
 cd n8n-nodes-miro 
 npm install  
 ```  
