@@ -28,14 +28,10 @@
 #   4. Leave the NPM_TOKEN secret unset in this repository. GitHub's OIDC
 #      token is used instead — no secret ever touches your repo settings.
 #
-# Option B — npm Automation Token (fallback):
-#   1. On npmjs.com: Access Tokens → Generate New Token → Granular Access Token.
-#      Scope it to this package with "Read and write" publish permission.
-#   2. In GitHub: Settings → Secrets and variables → Actions → New secret.
-#      Name it NPM_TOKEN and paste the token value.
-#
-# Both options work with --provenance. Provenance is signed by GitHub's OIDC
-# infrastructure regardless of how npm authentication is handled.
+# Option B — npm Automation Token: NOT usable for this package. The npm account
+# requires 2FA on publish, so a token-authenticated `npm publish` fails in CI
+# with EOTP ("this operation requires a one-time password"), which cannot be
+# satisfied without an interactive prompt. Use Option A.
 #
 # ─── TAG CONVENTION ────────────────────────────────────────────────────────────
 #
@@ -60,6 +56,10 @@ on:
       # Matches 0.1.0, 1.2.3, 2.0.0-rc.1, etc.
       # See "TAG CONVENTION" above if you prefer tags with a "v" prefix.
       - '*.*.*'
+  # Manual trigger, to retry a publish that failed for reasons outside the
+  # package itself (npm auth, registry outage) without burning a version
+  # number. Publishes whatever version is in package.json on the chosen ref.
+  workflow_dispatch:
 
 jobs:
   publish:
@@ -88,17 +88,10 @@ jobs:
         # Publishes to npm with a provenance attestation (requires id-token: write above).
         # Lint and build run automatically as part of the release process.
         #
-        # Option A (OIDC): leave NPM_TOKEN unset — the token step is skipped and
-        #   npm uses the OIDC exchange instead.
-        # Option B (token): set NPM_TOKEN in repo secrets — it is written to
-        #   .npmrc here before publishing.
-        run: |
-          if [ -n "$NPM_TOKEN" ]; then
-            echo "::notice::Authenticating to npm with the NPM_TOKEN secret."
-            npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
-          else
-            echo "::notice::NPM_TOKEN is unset or empty - relying on npm OIDC trusted publishing."
-          fi
-          npm run release
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        # Authentication is npm OIDC Trusted Publishing only, deliberately: this
+        # account enforces 2FA on publish, so token auth fails with EOTP in CI
+        # (see https://gh.io/npm-gat-bypass2fa-deprecation). The trusted publisher
+        # must be registered on the npm package n8n-nodes-miroapp with:
+        #   owner elevate-agency-data / repo n8n-nodes-miro / workflow publish.yml
+        #   and no environment.
+        run: npm run release
